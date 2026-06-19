@@ -1,0 +1,79 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    color: #fff;
+}
+.loader{
+    width: 300px;
+    padding: 60px 20px 20px;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    border-radius: 8px;
+    color: #00ff66;
+    font-family: 'Courier New', Courier, monospace;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 0 2px rgba(0, 255, 0, 0.1);
+}
+.header{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+}
+.title{
+    color: #eee;
+    font-size: 14px;
+}
+.controls{
+    display: flex;
+    gap: 8px;
+}
+.control{
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+.close{
+    background: #ff5f57;
+}
+.mini{
+    background: #fdbc2f;
+}
+.maxi{
+    background: #28c840;
+}
+.text{
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #00ff66;
+    font-size: 20px;
+    animation: TypeandDelete 4s steps(11) infinite,
+               BlinkCursor 0.6s step-end infinite;
+}
+@keyframes TypeandDelete{
+    0%, 10%{ width: 0;}
+    45%, 55%{ width: 6.2em;}
+    90%, 100%{ width: 0;}
+}
+@keyframes BlinkCursor{
+    50%{
+        border-right-color: transparent;
+    }
+}
